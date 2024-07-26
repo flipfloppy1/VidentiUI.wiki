@@ -1,8 +1,8 @@
 # VidentiUI's Lua Functionality
 
 There are two main ways that Lua code is able to affect UI in VidentiUI:
-1. [UI Data](##ui-data)
-2. [Shared Globals](##shared-globals)
+1. [UI Data](#ui-data)
+2. [Shared Globals](#shared-globals)
 
 While UI Data is only ever modified by Lua scripts, Shared Globals are, as the name suggests, shared between Lua and C++. UI Data is retrieved to draw UI Elements to the screen, while Shared Globals share input events, signals and the deltaTime and nextScript variables between Lua and C++.
 
