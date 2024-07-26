@@ -1,6 +1,6 @@
 ## List of UI Properties
 
-Below is a list of properties that can be defined in Lua UI Elements. If any of these are not defined, they have relatively sensible default values that can be found and configured in [propertyDefaults](https://github.com/flipfloppy1/VidentiUI/blob/master/src/VidentiUI.h).
+Below is a list of properties that can be defined in Lua UI Elements. If any of these are left ```nil```, they have relatively sensible default values that can be found and configured in [propertyDefaults](https://github.com/flipfloppy1/VidentiUI/blob/master/src/VidentiUI.h).
 <br><br>
 **position**<br>
 A normalised vector where (0,0) is the top-left corner of the screen and (1,1) is the bottom-right.<br>
