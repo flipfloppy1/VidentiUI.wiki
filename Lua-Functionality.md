@@ -31,8 +31,8 @@ UI Elements are the basic building blocks of UI. Graphically, they consist of ei
 2. A rectangular texture or solid color
 3. Both
 
-In Lua, UI Elements have a number of fields, each with their own behaviour and parameters. These can be found in the [[List of UI Properties]] on this wiki.
+In Lua, UI Elements have a number of fields, each with their own behaviour and parameters. These can be found in the [List of UI Properties](../Lists#UI-Properties) on this wiki.
 
 ## Shared Globals
 Shared Globals are values that are updated typically every frame with information to pass between UI scripts and your C++ app, handling input and functionality that depends on Lua and C++ interoperability.<br>
-They can be seen in Lua as global variables that begin with "VUI_". For a full list of them and their functionality, see the List of Shared Globals on this wiki.
+They can be seen in Lua as global variables that begin with `VUI_`. For a full list of them and their functionality, see the [List of Shared Globals](../Lists#Shared-Globals) on this wiki.
