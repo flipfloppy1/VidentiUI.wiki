@@ -1,4 +1,4 @@
-## List of UI Properties
+## UI Properties
 
 Below is a list of properties that can be defined in Lua UI Elements. If any of these are left ```nil```, they have relatively sensible default values that can be found and configured in [propertyDefaults](https://github.com/flipfloppy1/VidentiUI/blob/master/src/VidentiUI.h).
 <br><br>
@@ -97,3 +97,51 @@ Text is always rendered one z-index above ```layer```, to ensure it is shown abo
 Type: integer.
 
 Fields: none.
+
+
+## Shared Globals
+Shared Globals are values and tables that are updated typically every frame with information to pass between UI scripts and your C++ app, handling input and functionality that depends on Lua and C++ interoperability.
+<br><br>
+**VUI_nextScript**<br>
+A filepath specifying the Lua script VUI should run for the UI on the next frame.<br> It is relative to the current working directory of the program. This can be used to define UI elements once, then use another script for how the elements are updated every frame, for example.
+
+<br><br>
+**VUI_winX**, **VUI_winY**<br>
+The width and height respectively of the window VUI is running in, in pixels.<br> This shouldn't be edited on the Lua side.
+
+Type: number.
+
+Fields: none.
+
+<br><br>
+**VUI_dt**<br>
+The time that has passed since the last frame, in seconds (i.e. deltaTime).<br> This shouldn't be edited on the Lua side.
+
+Type: number.
+
+Fields: none.
+
+<br><br>
+**VUI_mouse**<br>
+A table containing the mouse's state in the current frame.<br> This shouldn't be edited on the Lua side.
+
+Type: table.
+
+Fields: 
+* **down** - a boolean variable specifying whether the mouse is down or not on this frame.
+* **onPress** - a boolean variable specifying whether the mouse has just started to be pressed this frame.
+* **onRelease** - a boolean variable specifying whether the mouse has just been released this frame.
+* **x** - the mouse's x position, where 0 is the left side of the window, and 1 is the right.
+* **y** - the mouse's y position, where 0 is the top of the window, and 1 is the bottom.
+
+<br><br>
+**VUI_signal**<br>
+Sends boolean flags from Lua to C++, allowing conditional code to be executed based on the state of the UI.<br> On the C++ side, signals can be collected with `CollectLuaSignals()` in the update loop, checked with `HasSignalled("<yoursignal>")` and disabled with `DisableSignal("<yoursignal>")`. On the Lua side, signals are enabled by setting the field of `VUI_signal` to `true`, e.g. `VUI_signal.quit = true`.
+
+Type: table.
+
+<br><br>
+**VUI_key**<br>
+Stores `down`, `onPress` and `onRelease` state for keys, similar to `VUI_mouse`.<br> The keys currently supported are all printable UTF8 keys, and some non-printable keys. The current non-printable keys supported by the GLFW poller are `Super`, `Ctrl`, `Alt`, `Shift`, `Tab` `Space` and `Enter`. The keys that can either be left or right such as `Shift` only respond to key presses for the left key. Key state is accessed by using the key as the field and the key state as its subfield, e.g. `VUI_key.Super.down` or `VUI_key["S"].onRelease`.
+
+Type: table.
